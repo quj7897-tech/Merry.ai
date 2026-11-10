@@ -1,0 +1,7 @@
+{
+  "asset": "src/renderer/assets/merry-island-background.png",
+  "source": "Built-in image_gen, generated from the user-approved MERRY.ai island mockup",
+  "sha256": "03dc28bd71a47779ed250e0ee03daf8234bf07e0d6d0bb0aa4fe9cd8211fd42e",
+  "bytes": 1865292,
+  "usage": "Homepage environment background; functional UI rendered by React, not embedded in bitmap."
+}

@@ -1,6 +1,6 @@
 {
   "name": "noobi-ai",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Local-first desktop agent that turns a prompt into a reviewed, playable Web or Godot game with Codex App Server",
@@ -50,7 +50,8 @@
     "smoke:godot": "tsx scripts/godot-smoke.ts",
     "smoke:ui": "npm run build && cross-env NOOBI_SMOKE_CAPTURE=.noobi-smoke/workbench.png electron .",
     "verify": "npm run typecheck && npm run test && npm run build",
-    "package:mac": "npm run build && electron-builder --mac dmg --publish never"
+    "package:mac": "npm run build && electron-builder --mac dmg --publish never",
+    "package:app": "npm run build && electron-builder --mac --dir --publish never --config.electronDist=node_modules/electron/dist --config.npmRebuild=false --config.mac.identity=-"
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^5.3.0",
@@ -82,7 +83,7 @@
   },
   "build": {
     "appId": "ai.noobi.desktop",
-    "productName": "Noobi.ai",
+    "productName": "Merry",
     "asar": true,
     "asarUnpack": [
       "node_modules/@openai/codex-*/vendor/**/*"
@@ -100,14 +101,20 @@
     },
     "mac": {
       "category": "public.app-category.developer-tools",
-      "icon": "build/icon.png",
+      "icon": "build/Merry.icns",
       "target": [
         "dmg"
       ]
     },
     "dmg": {
       "backgroundColor": "#11120f",
-      "title": "Noobi.ai ${version}"
-    }
+      "title": "Merry ${version}"
+    },
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "merry-icon.png"
+      }
+    ]
   }
 }

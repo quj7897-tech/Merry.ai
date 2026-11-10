@@ -372,7 +372,7 @@ export function Inspector({
       <div className="inspector-toolbar">
         <span>
           {tab === 'preview'
-            ? showProductionScene ? 'NOOBI PRODUCTION STUDIO' : 'LOCAL GAME PREVIEW'
+            ? showProductionScene ? 'MERRY PRODUCTION STUDIO' : 'LOCAL GAME PREVIEW'
             : tab === 'assets'
               ? 'GAME ASSET LIBRARY'
               : 'PROJECT FILES'}

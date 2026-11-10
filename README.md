@@ -1,8 +1,10 @@
+> **MERRY.ai customization:** based on [Innate-Labs/Noobi.ai](https://github.com/Innate-Labs/Noobi.ai), with an island pixel-art interface, a pixel tree icon, and Merry macOS packaging. Original Git history and upstream technical documentation are retained.
+
 <p align="center">
-  <img src="docs/images/noobi-app-icon.png" width="112" alt="Noobi.ai app icon">
+  <img src="src/renderer/assets/merry-tree-icon.png" width="112" alt="MERRY.ai pixel tree icon">
 </p>
 
-<h1 align="center">Noobi.ai</h1>
+<h1 align="center">MERRY.ai</h1>
 
 <p align="center">
   <strong>Turn one game idea into a reviewed, playable Web or Godot game.</strong><br>
@@ -10,9 +12,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Innate-Labs/Noobi.ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Innate-Labs/Noobi.ai/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/Innate-Labs/Noobi.ai/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Innate-Labs/Noobi.ai?style=flat"></a>
-  <a href="https://github.com/Innate-Labs/Noobi.ai/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/Innate-Labs/Noobi.ai?style=flat"></a>
+  <a href="https://github.com/quj7897-tech/Merry.ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/quj7897-tech/Merry.ai/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/quj7897-tech/Merry.ai/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/quj7897-tech/Merry.ai?style=flat"></a>
+  <a href="https://github.com/quj7897-tech/Merry.ai/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/quj7897-tech/Merry.ai?style=flat"></a>
   <img alt="Platform: macOS" src="https://img.shields.io/badge/platform-macOS-11120f">
   <img alt="Developer preview" src="https://img.shields.io/badge/status-developer%20preview-E9A93A">
 </p>
@@ -52,8 +54,8 @@ Noobi.ai gives Codex a bounded game-production loop instead of asking one agent 
 - Godot 4 with exactly matching Web export templates, only when the Agent selects Godot
 
 ```bash
-git clone https://github.com/Innate-Labs/Noobi.ai.git
-cd Noobi.ai
+git clone https://github.com/quj7897-tech/Merry.ai.git
+cd Merry.ai
 npm ci
 npm run dev
 ```
@@ -207,7 +209,7 @@ Contributions that make the pipeline safer, more portable or easier to extend ar
 
 ## License
 
-No project license has been published yet. Until the repository owners select and add one, the code remains under the default copyright rules. If you plan to distribute a derivative, watch [the repository issues](https://github.com/Innate-Labs/Noobi.ai/issues) or contact the maintainers first.
+No project license has been published yet. Until the repository owners select and add one, the code remains under the default copyright rules. If you plan to distribute a derivative, watch [the repository issues](https://github.com/quj7897-tech/Merry.ai/issues) or contact the maintainers first.
 
 ## Documentation
 

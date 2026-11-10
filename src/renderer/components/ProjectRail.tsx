@@ -148,10 +148,10 @@ export function ProjectRail({
                 <PanelLeftOpen className="brand-toggle-icon" size={19} aria-hidden="true" />
               </button>
             ) : (
-              <div className="brand is-static" aria-label="Noobi.ai">
-                <span className="brand-monogram" aria-hidden="true">N</span>
+              <div className="brand is-static" aria-label="MERRY.ai">
+                <span className="brand-monogram" aria-hidden="true">M</span>
                 <span className="brand-copy">
-                  <strong>Noobi.ai</strong>
+                  <strong>MERRY.ai</strong>
                   <small>AI GAME STUDIO</small>
                 </span>
               </div>
@@ -164,9 +164,9 @@ export function ProjectRail({
               title={collapsed ? '展开首页侧栏' : '返回首页'}
               onClick={collapsed ? onToggleCollapse : onHome}
             >
-              {collapsed ? <span className="brand-monogram" aria-hidden="true">N</span> : null}
+              {collapsed ? <span className="brand-monogram" aria-hidden="true">M</span> : null}
               <span className="brand-copy">
-                <strong>Noobi.ai</strong>
+                <strong>MERRY.ai</strong>
                 <small>AI GAME STUDIO</small>
               </span>
             </button>

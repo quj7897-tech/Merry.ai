@@ -1,0 +1,305 @@
+/* MERRY.ai — shared island palette. Presentation only; no runtime overrides. */
+:root,
+:root[data-theme='dark'] {
+  --bg: #181d1b;
+  --panel: #1b2826;
+  --panel-raised: #233632;
+  --panel-hover: #2c4540;
+  --line: #35544c;
+  --line-strong: #699e8c;
+  --text: #fff5df;
+  --text-soft: #d7e8dc;
+  --muted: #a9cdbb;
+  --faint: #91b4a3;
+  --accent: #ff625b;
+  --accent-soft: rgb(255 98 91 / 12%);
+  --accent-ink: #201a18;
+  --green: #99dfb4;
+  --green-soft: rgb(79 176 114 / 16%);
+  --red: #ff847a;
+  --red-soft: rgb(255 132 122 / 12%);
+  --blue: #77dbdc;
+  --shadow: rgb(0 14 12 / 30%);
+  --studio-bg: #181d1b;
+  --studio-surface: #1b2826;
+  --studio-surface-raised: #233b32;
+  --studio-border: rgb(151 224 191 / 26%);
+  --studio-text: #fff5df;
+  --studio-muted: #b3dcc5;
+  --studio-accent: #ff625b;
+  --studio-accent-ink: #fff9ed;
+  --studio-shadow: rgb(0 16 14 / 42%);
+  --pixel-ui-ink: #19342f;
+  --pixel-ui-deep: #0e2823;
+  --pixel-ui-paper: #fff5df;
+  --pixel-ui-accent: #ff625b;
+  --pixel-ui-teal: #9ce4ca;
+  --pixel-ui-pattern: rgb(156 228 202 / 4%);
+  --glass-surface: rgb(25 49 46 / 92%);
+  --glass-surface-strong: rgb(25 45 41 / 98%);
+  --glass-border: rgb(166 229 210 / 65%);
+  --glass-highlight: rgb(199 255 228 / 8%);
+  --glass-chip: rgb(24 51 45 / 85%);
+  --glass-chip-hover: rgb(42 84 65 / 96%);
+  --glass-control: rgb(173 226 198 / 7%);
+  --glass-shadow: 0 20px 56px rgb(0 18 16 / 28%);
+  --merry-selected: #194d32;
+  --merry-rail: #191f1c;
+}
+
+/* Retain the existing light-theme setting with the same island palette. */
+:root[data-theme='light'] {
+  --bg: #e7f3ed;
+  --panel: #f1f8f1;
+  --panel-raised: #ffffff;
+  --panel-hover: #d9ece0;
+  --line: #bdd7c9;
+  --line-strong: #6eaa94;
+  --text: #18372f;
+  --text-soft: #315c4c;
+  --muted: #4d7364;
+  --faint: #5a796c;
+  --accent: #ba3d35;
+  --accent-ink: #fff9ed;
+  --green: #246b43;
+  --red: #b33f36;
+  --blue: #207a83;
+  --studio-bg: #e7f3ed;
+  --studio-surface: #f1f8f1;
+  --studio-surface-raised: #d9ece0;
+  --studio-border: rgb(37 108 80 / 25%);
+  --studio-text: #18372f;
+  --studio-muted: #446f5b;
+  --studio-accent: #d94c43;
+  --studio-shadow: rgb(15 59 42 / 18%);
+  --pixel-ui-ink: #e0f2e9;
+  --pixel-ui-deep: #bfded0;
+  --pixel-ui-paper: #18372f;
+  --pixel-ui-teal: #287962;
+  --glass-surface: rgb(238 248 238 / 95%);
+  --glass-surface-strong: rgb(244 250 242 / 98%);
+  --glass-border: rgb(48 123 94 / 56%);
+  --glass-highlight: rgb(255 255 255 / 40%);
+  --glass-chip: rgb(230 247 233 / 94%);
+  --glass-chip-hover: rgb(207 238 215 / 98%);
+  --glass-control: rgb(48 123 94 / 6%);
+  --merry-selected: #d0e9d6;
+  --merry-rail: #eef6ee;
+}
+
+.app-shell.view-home,
+:root[data-theme='dark'] .app-shell.view-home {
+  background: var(--studio-bg);
+}
+
+.view-home .workspace {
+  background-color: #181d1b;
+  background-image: url('./assets/merry-island-background.png');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.project-rail {
+  background: var(--merry-rail);
+  border-right: 1px solid var(--studio-border);
+}
+
+.view-home .project-rail.mode-dashboard {
+  background: var(--merry-rail);
+  box-shadow: none;
+}
+
+.home-loop-status {
+  color: #b9e5cd;
+}
+
+.rail-primary-navigation button.is-active,
+.rail-primary-navigation button:hover {
+  background: var(--merry-selected);
+  color: var(--studio-text);
+}
+
+.brand-copy strong,
+.brand-monogram {
+  color: var(--studio-text);
+}
+
+.brand-copy small,
+.project-rail .rail-section-heading,
+.project-rail .rail-settings,
+.home-toolbar-actions button {
+  color: var(--studio-muted);
+}
+
+.home-hero-content {
+  width: min(100%, 1200px);
+  padding: clamp(32px, 7vh, 76px) 28px 30px;
+}
+
+.home-hero h1 {
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 20px;
+  color: #fff5df;
+  font-size: clamp(28px, 3.35vw, 50px);
+  line-height: 1.35;
+  text-shadow: 2px 3px 0 rgb(0 20 15 / 40%);
+}
+
+.home-hero h1 > span,
+.home-hero h1 > strong {
+  display: block;
+}
+
+.home-hero h1 > strong {
+  margin-top: 6px;
+  color: #ff625b;
+  font-size: clamp(30px, 4.8vw, 72px);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.home-hero-content > p {
+  max-width: 100%;
+  color: #b9e5cd;
+  text-shadow: 0 2px 5px #10241d;
+}
+
+.home-prompt-card {
+  margin-top: 34px;
+  border-radius: 28px;
+  border-color: var(--glass-border);
+  background: var(--glass-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.home-prompt-card textarea {
+  min-height: 178px;
+  padding: 24px 25px 12px;
+}
+
+.home-prompt-card textarea::placeholder {
+  color: var(--studio-muted);
+}
+
+.home-prompt-controls {
+  gap: 9px;
+  padding: 12px 18px 18px;
+}
+
+.home-attachment-actions button,
+.home-model-trigger {
+  min-height: 48px;
+  border-color: var(--studio-border);
+  background: var(--glass-control);
+  color: var(--studio-text);
+}
+
+.home-engine-advisor {
+  border: 1px solid var(--studio-border);
+  color: var(--green);
+}
+
+.home-create-button {
+  width: 60px;
+  min-width: 60px;
+  max-width: 60px;
+  height: 60px;
+  min-height: 60px;
+  max-height: 60px;
+  flex-basis: 60px;
+  background: #ff625b;
+  color: #fff5df;
+  box-shadow: none;
+}
+
+.home-idea-starters {
+  margin-top: 24px;
+}
+
+.home-idea-starters button {
+  min-height: 40px;
+  border-color: var(--glass-border);
+  padding-inline: 19px;
+}
+
+.home-projects {
+  width: min(100%, 1200px);
+  padding: 32px 28px;
+}
+
+.home-projects h2 {
+  color: #fff5df;
+  font-family: var(--pixel-cjk);
+  font-weight: 400;
+  text-shadow: 0 2px 6px #10241d;
+}
+
+.home-project-grid > button,
+.home-project-empty {
+  border: 1px solid var(--studio-border);
+  border-radius: 18px;
+  background: var(--glass-surface);
+  backdrop-filter: blur(12px);
+}
+
+.settings-modal,
+.project-actions-menu,
+.project-action-modal {
+  border-color: var(--studio-border);
+  background: var(--panel);
+  box-shadow: 0 24px 80px var(--studio-shadow);
+}
+
+.settings-nav button.is-active {
+  background: var(--merry-selected);
+  color: var(--studio-text);
+}
+
+.view-workbench .topbar,
+.view-workbench .agent-pane-heading,
+.view-workbench .inspector-header,
+.view-workbench .inspector-tabs,
+.view-workbench .composer {
+  border-color: var(--studio-border);
+  background: var(--studio-surface);
+}
+
+.view-workbench .production-center,
+.studio-canvas > .inspector {
+  background: var(--studio-bg);
+}
+
+.view-workbench .run-button:not(:disabled),
+.primary-button {
+  background: var(--studio-accent);
+  color: var(--studio-accent-ink);
+}
+
+.home-toolbar-actions button:focus-visible,
+.home-hero a:focus-visible {
+  outline-color: #a9e8cf;
+}
+
+@media (max-width: 799px) {
+  .home-hero-content {
+    padding: 28px 16px 24px;
+  }
+  .home-hero h1 {
+    font-size: clamp(24px, 5vw, 36px);
+  }
+  .home-hero h1 > strong {
+    font-size: clamp(28px, 6vw, 48px);
+  }
+  .home-prompt-card textarea {
+    min-height: 150px;
+  }
+  .home-prompt-controls {
+    padding: 8px 12px 12px;
+  }
+  .home-projects {
+    padding-inline: 16px;
+  }
+}

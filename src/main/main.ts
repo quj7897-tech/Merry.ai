@@ -8,6 +8,7 @@ import {
   BrowserWindow,
   dialog,
   ipcMain,
+  Menu,
   nativeImage,
   safeStorage,
   shell,
@@ -121,9 +122,11 @@ import {
 
 const moduleDirectory = dirname(fileURLToPath(import.meta.url));
 const smokeCapture = process.env.NOOBI_SMOKE_CAPTURE?.trim() || null;
-if (smokeCapture) app.setPath('userData', resolve('.noobi-smoke/user-data'));
-
+// Keep the existing storage/keychain identity when the native bundle is renamed.
 app.setName('Noobi.ai');
+app.setPath('userData', smokeCapture
+  ? resolve('.noobi-smoke/user-data')
+  : join(app.getPath('appData'), 'Noobi.ai'));
 
 const runtime = new CodexAppServer({
   codexHome: join(app.getPath('userData'), 'codex-home'),
@@ -167,7 +170,7 @@ if (!hasSingleInstanceLock) {
 } else {
   void app.whenReady().then(launch).catch((error) => {
     if (smokeCapture) process.stderr.write(`Noobi UI smoke failed: ${asError(error).message}\n`);
-    else dialog.showErrorBox('Noobi.ai 无法启动', asError(error).message);
+    else dialog.showErrorBox('MERRY.ai 无法启动', asError(error).message);
     app.exit(1);
   });
   app.on('second-instance', () => {
@@ -194,8 +197,33 @@ app.on('before-quit', (event) => {
 });
 
 async function launch(): Promise<void> {
-  if (!app.isPackaged && process.platform === 'darwin') {
-    app.dock?.setIcon(join(app.getAppPath(), 'build', 'icon.png'));
+  app.setAboutPanelOptions({ applicationName: 'Merry', applicationVersion: app.getVersion() });
+  if (process.platform === 'darwin') {
+    Menu.setApplicationMenu(Menu.buildFromTemplate([
+      {
+        label: 'Merry',
+        submenu: [
+          { role: 'about', label: '关于 Merry' },
+          { type: 'separator' },
+          { role: 'services' },
+          { type: 'separator' },
+          { role: 'hide', label: '隐藏 Merry' },
+          { role: 'hideOthers' },
+          { role: 'unhide' },
+          { type: 'separator' },
+          { role: 'quit', label: '退出 Merry' },
+        ],
+      },
+      { role: 'fileMenu' },
+      { role: 'editMenu' },
+      { role: 'viewMenu' },
+      { role: 'windowMenu' },
+    ]));
+  }
+  if (process.platform === 'darwin') {
+    app.dock?.setIcon(app.isPackaged
+      ? join(process.resourcesPath, 'merry-icon.png')
+      : join(app.getAppPath(), 'build', 'icon.png'));
   }
 
   const userData = app.getPath('userData');
@@ -304,7 +332,7 @@ async function createWindow(): Promise<void> {
     minWidth: 760,
     minHeight: 620,
     backgroundColor: '#11120f',
-    title: 'Noobi.ai',
+    title: 'MERRY.ai',
     show: false,
     webPreferences: {
       preload: join(moduleDirectory, 'preload.cjs'),
@@ -2446,6 +2474,7 @@ async function captureSmoke(window: BrowserWindow, target: string): Promise<void
       if (!workbenchVisible) await delay(100);
     }
     if (!workbenchVisible) throw new Error('Workbench did not become visible');
+    await waitForSmokeTransition(window);
     const opened = await window.webContents.executeJavaScript(
       `(() => {
         const trigger = document.querySelector('[aria-label="打开设置"]');
@@ -2460,7 +2489,7 @@ async function captureSmoke(window: BrowserWindow, target: string): Promise<void
     const selectedSection = await window.webContents.executeJavaScript(
       `(() => {
         const trigger = Array.from(document.querySelectorAll('.settings-nav button'))
-          .find((node) => node.textContent?.includes('Noobi 工坊'));
+          .find((node) => node.textContent?.includes('MERRY 工坊'));
         if (!(trigger instanceof HTMLButtonElement)) return false;
         trigger.click();
         return true;
@@ -2572,6 +2601,7 @@ async function captureSmoke(window: BrowserWindow, target: string): Promise<void
       true,
     );
     await delay(650);
+    await waitForSmokeTransition(window);
     const hasPlayablePreview = await window.webContents.executeJavaScript(
       `document.querySelector('.preview-pane iframe') instanceof HTMLIFrameElement`,
       true,
@@ -3005,6 +3035,7 @@ async function captureSmoke(window: BrowserWindow, target: string): Promise<void
     );
     await delay(250);
   }
+  await waitForSmokeTransition(window);
   const image = await window.webContents.capturePage();
   const output = resolve(target);
   await mkdir(dirname(output), { recursive: true });
@@ -3016,6 +3047,22 @@ async function captureSmoke(window: BrowserWindow, target: string): Promise<void
     return;
   }
   app.quit();
+}
+
+async function waitForSmokeTransition(window: BrowserWindow): Promise<void> {
+  // Capture the finished UI, not one of the existing two-phase transition frames.
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    const settled = await window.webContents.executeJavaScript(
+      `!document.querySelector('.pixel-page-transition, .launch-transition')`,
+      true,
+    ) as boolean;
+    if (settled) {
+      await delay(100);
+      return;
+    }
+    await delay(100);
+  }
+  throw new Error('UI smoke timed out waiting for the page transition to finish');
 }
 
 async function readSmokeAssistantState(window: BrowserWindow): Promise<{

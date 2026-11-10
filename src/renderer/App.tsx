@@ -58,6 +58,7 @@ type LaunchTransitionState = LaunchTransitionPhase | 'hidden';
 
 const MIN_LAUNCH_TRANSITION_MS = 1_600;
 const LAUNCH_TRANSITION_EXIT_MS = 420;
+const ISLAND_APPEARANCE_KEY = 'merry-island-appearance-v1';
 
 export function App() {
   const [bootstrap, setBootstrap] = useState<BootstrapPayload | null>(null);
@@ -90,6 +91,7 @@ export function App() {
   const launchTransitionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const workspaceRef = useRef<HTMLElement>(null);
   const focusHomeCreatorRef = useRef(false);
+  const appearanceSetupRef = useRef<Promise<AppSettings> | null>(null);
 
   const selectedId = viewTransition.visible.kind === 'project'
     ? viewTransition.visible.projectId
@@ -114,9 +116,21 @@ export function App() {
     setLoadingError('');
     try {
       const state = await window.noobi.bootstrap();
-      setBootstrap(state);
+      let appearance = state.settings;
+      try {
+        // Adopt the requested dark island look once; theme switching stays available.
+        if (localStorage.getItem(ISLAND_APPEARANCE_KEY) !== '1') {
+          appearanceSetupRef.current ??= window.noobi.saveSettings({ theme: 'dark' });
+          appearance = await appearanceSetupRef.current;
+          localStorage.setItem(ISLAND_APPEARANCE_KEY, '1');
+        }
+      } catch {
+        // A presentation preference must never prevent the workspace from opening.
+        appearanceSetupRef.current = null;
+      }
+      setBootstrap({ ...state, settings: appearance });
       setProjects(state.projects);
-      setSettings(state.settings);
+      setSettings(appearance);
       setRuntime(state.runtime);
       setEvents(state.events ?? {});
       dispatchViewTransition({
@@ -175,7 +189,7 @@ export function App() {
     document.documentElement.style.colorScheme = settings.theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', settings.theme === 'dark' ? '#151611' : '#f2f1eb');
+      ?.setAttribute('content', settings.theme === 'dark' ? '#181d1b' : '#e7f3ed');
   }, [settings]);
 
   useEffect(() => () => {
@@ -252,7 +266,7 @@ export function App() {
   function ensureRunReady(): boolean {
     setError('');
     if (!runtime) {
-      setError('Noobi.ai 正在读取 Codex 运行时，请稍后再试。');
+      setError('MERRY.ai 正在读取 Codex 运行时，请稍后再试。');
       return false;
     }
     if (runtime.state !== 'ready') {
@@ -457,7 +471,7 @@ export function App() {
     return (
       <main className="loading-screen">
         <div className="loading-brand">
-          <div><strong>Noobi.ai</strong><small>GAME PRODUCTION SYSTEM</small></div>
+          <div><strong>MERRY.ai</strong><small>GAME PRODUCTION SYSTEM</small></div>
         </div>
         {loadingError ? (
           <div className="loading-error" role="alert">
@@ -533,7 +547,7 @@ export function App() {
           </button>
 
           <div className="topbar-project">
-            <strong>{selected?.name ?? 'Noobi Workspace'}</strong>
+            <strong>{selected?.name ?? 'MERRY Workspace'}</strong>
             {selected ? (
               <>
                 <span className={`engine-chip engine-${selected.engine}`}>
@@ -583,7 +597,7 @@ export function App() {
             <section className="production-center">
               <header className="agent-pane-heading">
                 <div>
-                  <span>NOOBI AGENT</span>
+                  <span>MERRY AGENT</span>
                   <button
                     className="agent-project-name"
                     type="button"

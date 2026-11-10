@@ -1,8 +1,10 @@
+> **MERRY.ai 定制版：** 基于 [Innate-Labs/Noobi.ai](https://github.com/Innate-Labs/Noobi.ai) 修改，包含海岛像素风首页、设置页和制作工作台、像素树图标，以及 Merry macOS 桌面打包。保留上游 Git 历史与技术文档。
+
 <p align="center">
-  <img src="docs/images/noobi-app-icon.png" width="112" alt="Noobi.ai 应用图标">
+  <img src="src/renderer/assets/merry-tree-icon.png" width="112" alt="MERRY.ai 像素树图标">
 </p>
 
-<h1 align="center">Noobi.ai</h1>
+<h1 align="center">MERRY.ai</h1>
 
 <p align="center">
   <strong>把一句游戏创意，变成经过审查、可以游玩的 Web 或 Godot 游戏。</strong><br>
@@ -10,9 +12,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Innate-Labs/Noobi.ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Innate-Labs/Noobi.ai/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/Innate-Labs/Noobi.ai/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Innate-Labs/Noobi.ai?style=flat"></a>
-  <a href="https://github.com/Innate-Labs/Noobi.ai/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/Innate-Labs/Noobi.ai?style=flat"></a>
+  <a href="https://github.com/quj7897-tech/Merry.ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/quj7897-tech/Merry.ai/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/quj7897-tech/Merry.ai/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/quj7897-tech/Merry.ai?style=flat"></a>
+  <a href="https://github.com/quj7897-tech/Merry.ai/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/quj7897-tech/Merry.ai?style=flat"></a>
   <img alt="平台：macOS" src="https://img.shields.io/badge/platform-macOS-11120f">
   <img alt="开发者预览版" src="https://img.shields.io/badge/status-developer%20preview-E9A93A">
 </p>
@@ -52,8 +54,8 @@ Noobi.ai 不让单个 Agent 在一次回合里即兴完成所有工作，而是�
 - 只有 Agent 判断需要 Godot 时，才要求 Godot 4 与版本精确匹配的 Web Export Templates
 
 ```bash
-git clone https://github.com/Innate-Labs/Noobi.ai.git
-cd Noobi.ai
+git clone https://github.com/quj7897-tech/Merry.ai.git
+cd Merry.ai
 npm ci
 npm run dev
 ```
@@ -179,7 +181,7 @@ npm run package:mac
 
 ## 许可证
 
-项目所有者尚未发布许可证。在正式加入 `LICENSE` 前，仓库内容仍受默认版权规则约束。如果你准备分发衍生版本，请关注[仓库 Issues](https://github.com/Innate-Labs/Noobi.ai/issues)或先联系维护者。
+项目所有者尚未发布许可证。在正式加入 `LICENSE` 前，仓库内容仍受默认版权规则约束。如果你准备分发衍生版本，请关注[仓库 Issues](https://github.com/quj7897-tech/Merry.ai/issues)或先联系维护者。
 
 ## 文档
 
