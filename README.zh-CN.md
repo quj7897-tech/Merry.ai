@@ -28,7 +28,35 @@
   <a href="README.md"><strong>English</strong></a>
 </p>
 
-![Noobi.ai 制作工作台，包含 Agent 管线、可玩预览、素材与工程文件](docs/images/noobi-workbench.png)
+## 界面预览
+
+以下为 Merry.ai 海水蓝版本的实际界面截图，点击图片可查看原图。
+
+### 首页
+
+海岛像素风首页，集中展示创意输入区、游戏类型和项目入口。
+
+![Merry.ai 首页：海水蓝界面、创意输入区与像素海岛环境](docs/images/merry-home-ocean.png)
+
+### 点击项目后进入的制作工作台
+
+从首页进入项目后，可查看需求、Agent 动态、制作阶段、游戏预览、素材与文件。截图中的 X游戏处于生成前的脚手架预览状态。
+
+![Merry.ai 制作工作台：X游戏、制作阶段及游戏预览](docs/images/merry-workbench-ocean.png)
+
+### 设置页
+
+点击设置入口，可配置运行时、媒体服务、项目默认值与扩展能力。
+
+![Merry.ai 设置页：运行时与账户配置界面](docs/images/merry-settings-ocean.png)
+
+### 页面切换转场
+
+页面跳转时的像素树海岛动画，以下展示其中一帧。
+
+![Merry.ai 页面转场：海水蓝背景中的像素树海岛](docs/images/merry-transition-ocean.png)
+
+---
 
 Noobi.ai 不让单个 Agent 在一次回合里即兴完成所有工作，而是把 Codex 放进一条有边界的游戏制作循环：只读 Planner 拆解任务，Implementer 在独立工程目录中实现，独立 Reviewer 检查真实结果，宿主再正式构建并自动试玩。审查、构建或体验评测未通过时，会交回同一个 Implementer，最多连续修复三轮。
 

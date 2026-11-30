@@ -28,7 +28,35 @@
   <a href="README.zh-CN.md"><strong>简体中文</strong></a>
 </p>
 
-![Noobi.ai production workbench showing the agent pipeline, playable preview, assets and project files](docs/images/noobi-workbench.png)
+## Interface preview · 界面预览
+
+Actual screenshots of the Merry.ai ocean-blue interface. Click an image to view it at full size.
+
+### Home · 首页
+
+The island-themed home page brings the idea composer, game categories and project navigation together.
+
+![Merry.ai home page with an ocean-blue interface and voxel island scenery](docs/images/merry-home-ocean.png)
+
+### Project workbench · 点击项目后进入的制作工作台
+
+Open a project from the home page to see its brief, Agent activity, production stages, game preview, assets and files. This screenshot shows the X游戏 starter preview before generation begins.
+
+![Merry.ai project workbench showing X游戏, production stages and the game preview](docs/images/merry-workbench-ocean.png)
+
+### Settings · 设置页
+
+Open Settings to configure the runtime, media services, project defaults and extensions.
+
+![Merry.ai settings page with runtime and account configuration](docs/images/merry-settings-ocean.png)
+
+### Page transition · 页面切换转场
+
+A captured frame of the voxel tree-island transition used between pages.
+
+![Merry.ai voxel tree-island page transition on an ocean-blue background](docs/images/merry-transition-ocean.png)
+
+---
 
 Noobi.ai gives Codex a bounded game-production loop instead of asking one agent to improvise everything in a single pass. A read-only Planner scopes the work, an Implementer builds inside an isolated project directory, an independent Reviewer checks the result, and the host builds and plays the production output before completion. Failed review, build or playtest checks return to the same Implementer for up to three repair rounds.
 
