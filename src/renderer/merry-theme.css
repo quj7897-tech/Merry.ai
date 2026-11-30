@@ -1,90 +1,95 @@
-/* MERRY.ai — shared island palette. Presentation only; no runtime overrides. */
+/* MERRY.ai — shared ocean-blue palette. Presentation only; no runtime overrides. */
 :root,
+:root:not([data-theme]),
 :root[data-theme='dark'] {
-  --bg: #181d1b;
-  --panel: #1b2826;
-  --panel-raised: #233632;
-  --panel-hover: #2c4540;
-  --line: #35544c;
-  --line-strong: #699e8c;
+  color-scheme: dark;
+  --bg: #082b46;
+  --panel: #0c3b57;
+  --panel-raised: #104a68;
+  --panel-hover: #175b7a;
+  --line: #226581;
+  --line-strong: #45d6f3;
   --text: #fff5df;
-  --text-soft: #d7e8dc;
-  --muted: #a9cdbb;
-  --faint: #91b4a3;
+  --text-soft: #dcf1f8;
+  --muted: #c5eaf4;
+  --faint: #9cc6da;
   --accent: #ff625b;
   --accent-soft: rgb(255 98 91 / 12%);
   --accent-ink: #201a18;
-  --green: #99dfb4;
-  --green-soft: rgb(79 176 114 / 16%);
+  --green: #76e0f3;
+  --green-soft: rgb(69 214 243 / 16%);
   --red: #ff847a;
   --red-soft: rgb(255 132 122 / 12%);
-  --blue: #77dbdc;
-  --shadow: rgb(0 14 12 / 30%);
-  --studio-bg: #181d1b;
-  --studio-surface: #1b2826;
-  --studio-surface-raised: #233b32;
-  --studio-border: rgb(151 224 191 / 26%);
+  --blue: #45d6f3;
+  --shadow: rgb(0 15 30 / 30%);
+  --studio-bg: #082b46;
+  --studio-surface: #0c3b57;
+  --studio-surface-raised: #104a68;
+  --studio-border: rgb(69 214 243 / 26%);
   --studio-text: #fff5df;
-  --studio-muted: #b3dcc5;
+  --studio-muted: #c5eaf4;
   --studio-accent: #ff625b;
   --studio-accent-ink: #fff9ed;
-  --studio-shadow: rgb(0 16 14 / 42%);
-  --pixel-ui-ink: #19342f;
-  --pixel-ui-deep: #0e2823;
+  --studio-shadow: rgb(0 15 30 / 42%);
+  --pixel-ui-ink: #082b46;
+  --pixel-ui-deep: #124562;
   --pixel-ui-paper: #fff5df;
   --pixel-ui-accent: #ff625b;
-  --pixel-ui-teal: #9ce4ca;
-  --pixel-ui-pattern: rgb(156 228 202 / 4%);
-  --glass-surface: rgb(25 49 46 / 92%);
-  --glass-surface-strong: rgb(25 45 41 / 98%);
-  --glass-border: rgb(166 229 210 / 65%);
-  --glass-highlight: rgb(199 255 228 / 8%);
-  --glass-chip: rgb(24 51 45 / 85%);
-  --glass-chip-hover: rgb(42 84 65 / 96%);
-  --glass-control: rgb(173 226 198 / 7%);
-  --glass-shadow: 0 20px 56px rgb(0 18 16 / 28%);
-  --merry-selected: #194d32;
-  --merry-rail: #191f1c;
+  --pixel-ui-teal: #45d6f3;
+  --pixel-ui-pattern: rgb(69 214 243 / 4%);
+  --glass-surface: rgb(14 83 114 / 94%);
+  --glass-surface-strong: rgb(10 58 83 / 98%);
+  --glass-border: rgb(69 214 243 / 66%);
+  --glass-highlight: rgb(197 234 244 / 8%);
+  --glass-chip: rgb(10 62 85 / 85%);
+  --glass-chip-hover: rgb(22 102 133 / 96%);
+  --glass-control: rgb(132 218 242 / 7%);
+  --glass-shadow: 0 20px 56px rgb(0 18 38 / 28%);
+  --merry-selected: #087fa7;
+  --merry-rail: #06263c;
 }
 
-/* Retain the existing light-theme setting with the same island palette. */
+/* Retain the existing light-theme setting with the same ocean-blue palette. */
 :root[data-theme='light'] {
-  --bg: #e7f3ed;
-  --panel: #f1f8f1;
+  --bg: #e8f5fc;
+  --panel: #f3faff;
   --panel-raised: #ffffff;
-  --panel-hover: #d9ece0;
-  --line: #bdd7c9;
-  --line-strong: #6eaa94;
-  --text: #18372f;
-  --text-soft: #315c4c;
-  --muted: #4d7364;
-  --faint: #5a796c;
+  --panel-hover: #d5eefa;
+  --line: #acd4e7;
+  --line-strong: #368cb4;
+  --text: #103e59;
+  --text-soft: #245b77;
+  --muted: #3b6a85;
+  --faint: #4b7187;
   --accent: #ba3d35;
   --accent-ink: #fff9ed;
-  --green: #246b43;
+  --green: #087b9d;
   --red: #b33f36;
-  --blue: #207a83;
-  --studio-bg: #e7f3ed;
-  --studio-surface: #f1f8f1;
-  --studio-surface-raised: #d9ece0;
-  --studio-border: rgb(37 108 80 / 25%);
-  --studio-text: #18372f;
-  --studio-muted: #446f5b;
+  --blue: #087da7;
+  --green-soft: rgb(8 123 157 / 12%);
+  --accent-soft: rgb(186 61 53 / 10%);
+  --red-soft: rgb(179 63 54 / 10%);
+  --studio-bg: #e8f5fc;
+  --studio-surface: #f3faff;
+  --studio-surface-raised: #d5eefa;
+  --studio-border: rgb(19 115 159 / 25%);
+  --studio-text: #103e59;
+  --studio-muted: #3a6880;
   --studio-accent: #d94c43;
-  --studio-shadow: rgb(15 59 42 / 18%);
-  --pixel-ui-ink: #e0f2e9;
-  --pixel-ui-deep: #bfded0;
-  --pixel-ui-paper: #18372f;
-  --pixel-ui-teal: #287962;
-  --glass-surface: rgb(238 248 238 / 95%);
-  --glass-surface-strong: rgb(244 250 242 / 98%);
-  --glass-border: rgb(48 123 94 / 56%);
+  --studio-shadow: rgb(10 54 85 / 18%);
+  --pixel-ui-ink: #e0f3ff;
+  --pixel-ui-deep: #bddceb;
+  --pixel-ui-paper: #103e59;
+  --pixel-ui-teal: #197a9e;
+  --glass-surface: rgb(232 246 255 / 95%);
+  --glass-surface-strong: rgb(241 250 255 / 98%);
+  --glass-border: rgb(24 117 159 / 56%);
   --glass-highlight: rgb(255 255 255 / 40%);
-  --glass-chip: rgb(230 247 233 / 94%);
-  --glass-chip-hover: rgb(207 238 215 / 98%);
-  --glass-control: rgb(48 123 94 / 6%);
-  --merry-selected: #d0e9d6;
-  --merry-rail: #eef6ee;
+  --glass-chip: rgb(224 243 255 / 94%);
+  --glass-chip-hover: rgb(198 232 250 / 98%);
+  --glass-control: rgb(24 117 159 / 6%);
+  --merry-selected: #bfe7f7;
+  --merry-rail: #eaf6ff;
 }
 
 .app-shell.view-home,
@@ -93,8 +98,8 @@
 }
 
 .view-home .workspace {
-  background-color: #181d1b;
-  background-image: url('./assets/merry-island-background.png');
+  background-color: #082b46;
+  background-image: url('./assets/merry-ocean-background.png');
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -111,7 +116,7 @@
 }
 
 .home-loop-status {
-  color: #b9e5cd;
+  color: #c5eaf4;
 }
 
 .rail-primary-navigation button.is-active,
@@ -144,7 +149,7 @@
   color: #fff5df;
   font-size: clamp(28px, 3.35vw, 50px);
   line-height: 1.35;
-  text-shadow: 2px 3px 0 rgb(0 20 15 / 40%);
+  text-shadow: 2px 3px 0 rgb(0 20 40 / 40%);
 }
 
 .home-hero h1 > span,
@@ -162,8 +167,8 @@
 
 .home-hero-content > p {
   max-width: 100%;
-  color: #b9e5cd;
-  text-shadow: 0 2px 5px #10241d;
+  color: #c5eaf4;
+  text-shadow: 0 2px 5px #082b46;
 }
 
 .home-prompt-card {
@@ -234,7 +239,7 @@
   color: #fff5df;
   font-family: var(--pixel-cjk);
   font-weight: 400;
-  text-shadow: 0 2px 6px #10241d;
+  text-shadow: 0 2px 6px #082b46;
 }
 
 .home-project-grid > button,
@@ -280,7 +285,7 @@
 
 .home-toolbar-actions button:focus-visible,
 .home-hero a:focus-visible {
-  outline-color: #a9e8cf;
+  outline-color: #45d6f3;
 }
 
 @media (max-width: 799px) {
@@ -303,3 +308,195 @@
     padding-inline: 16px;
   }
 }
+
+/* One shared scene for page changes and New Game. Four real poses, then calm water. */
+.launch-transition {
+  background: var(--pixel-ui-ink);
+  color: var(--studio-text);
+}
+
+.launch-transition::before {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, transparent 77%, var(--pixel-ui-pattern) 77%),
+    linear-gradient(transparent 70%, var(--pixel-ui-pattern) 70%);
+  background-size: 260px 240px, 370px 310px;
+  content: '';
+}
+
+.launch-transition > .merry-island-transition {
+  width: min(500px, 76vw, 69vh);
+}
+
+.launch-transition-copy {
+  position: relative;
+  gap: 8px;
+  margin: 18px 16px 0;
+}
+
+.launch-transition-copy strong { font-size: clamp(18px, 2vw, 28px); }
+.launch-transition-copy span { color: var(--studio-muted); }
+
+.pixel-transition-scene {
+  width: min(520px, 80vw, 72vh);
+  aspect-ratio: auto;
+  image-rendering: auto;
+}
+
+.pixel-page-transition.phase-covering .pixel-transition-scene {
+  animation: merry-scene-enter 220ms ease-out both;
+}
+
+.pixel-page-transition.phase-revealing .pixel-transition-scene {
+  animation: merry-scene-leave 350ms ease-in both;
+}
+
+.merry-island-transition {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.merry-island-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.merry-island-viewport > .merry-island-atlas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  object-fit: fill;
+  image-rendering: auto;
+  animation: merry-island-assemble 1200ms steps(1, end) both;
+}
+
+.merry-island-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.phase-revealing .merry-island-atlas,
+.launch-transition.is-leaving .merry-island-atlas {
+  animation: none;
+  transform: translate(-50%, -50%);
+}
+
+.merry-transition-brand {
+  margin-top: -24px;
+  color: var(--studio-text);
+  font-family: var(--pixel);
+  font-size: clamp(18px, 2vw, 27px);
+  line-height: 1.5;
+}
+
+.merry-loading-dots {
+  display: flex;
+  gap: 10px;
+  padding: 14px 0 8px;
+}
+
+.merry-loading-dots > i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pixel-ui-teal);
+  animation: merry-loading-pulse 1050ms ease-in-out infinite;
+}
+
+.merry-loading-dots > i:nth-child(2) { animation-delay: 150ms; }
+.merry-loading-dots > i:nth-child(3) { animation-delay: 300ms; }
+
+.merry-water-ripple {
+  position: absolute;
+  z-index: 1;
+  left: 21%;
+  top: 63%;
+  width: 58%;
+  height: 18%;
+  border: 1px solid #88efff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: merry-water-ripple 1900ms 900ms ease-out infinite;
+}
+
+.merry-water-ripple.ripple-second { animation-delay: 1800ms; }
+
+.merry-water-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #b2f4ff;
+  background: #45d6f3;
+  opacity: 0;
+  animation: merry-water-spark 1650ms 1100ms ease-in-out infinite;
+}
+
+.spark-one { top: 49%; left: 77%; }
+.spark-two { top: 57%; left: 72%; animation-delay: 1400ms; }
+.spark-three { top: 39%; left: 81%; animation-delay: 1800ms; }
+
+@keyframes merry-island-assemble {
+  0%, 24.999% { transform: translate(0, 0); }
+  25%, 49.999% { transform: translate(-50%, 0); }
+  50%, 74.999% { transform: translate(0, -50%); }
+  75%, 100% { transform: translate(-50%, -50%); }
+}
+
+@keyframes merry-scene-enter {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes merry-scene-leave {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-12px); }
+}
+
+@keyframes merry-loading-pulse {
+  0%, 70%, 100% { opacity: 0.35; transform: scale(0.85); }
+  35% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes merry-water-ripple {
+  0% { opacity: 0; transform: scale(0.76); }
+  20% { opacity: 0.7; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+@keyframes merry-water-spark {
+  0%, 100% { opacity: 0; transform: translateY(8px) rotate(0); }
+  40% { opacity: 0.8; }
+  85% { opacity: 0; transform: translateY(-24px) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .merry-island-viewport > .merry-island-atlas {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+  .merry-water-ripple, .merry-water-spark { display: none; }
+  .merry-loading-dots > i { animation: none; opacity: 0.7; }
+  .pixel-page-transition .pixel-transition-scene { animation: none; }
+}
+
+.preview-pane iframe { background: var(--pixel-ui-ink); }
+.preview-empty { background: var(--bg); color: var(--muted); }
+:root[data-theme='light'] .preview-empty { background: var(--bg); color: var(--muted); }
+.theme-swatch i:first-child { background: #06263c; }
+.theme-swatch i:nth-child(2) { background: #104a68; }
+.theme-swatch i:nth-child(3) { background: #082b46; }
+.theme-swatch.theme-light i:first-child { background: #d5eefa; }
+.theme-swatch.theme-light i:nth-child(2) { background: #f3faff; }
+.theme-swatch.theme-light i:nth-child(3) { background: #e8f5fc; }

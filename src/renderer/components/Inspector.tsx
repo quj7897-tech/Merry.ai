@@ -56,6 +56,7 @@ import {
   NOOBI_CREW_ROLE_OPTIONS,
 } from './NoobiCrewPicker';
 import { NOOBI_PACK_OPTIONS } from './NoobiPackPicker';
+import merryTreeIcon from '../assets/merry-tree-icon.png';
 
 interface InspectorProps {
   project: ProjectRecord;
@@ -413,7 +414,7 @@ export function Inspector({
               </button>
             ) : (
               <div className="inspector-solo-indicator" aria-label={`单人搭档：${resolvedNoobiPack?.avatarLabel ?? 'Noobi'}`}>
-                {resolvedNoobiPack ? <img src={resolvedNoobiPack.avatarImage} alt="" draggable={false} /> : null}
+                <img src={merryTreeIcon} alt="" draggable={false} />
                 <span>
                   <small>SOLO</small>
                   <strong>单人</strong>

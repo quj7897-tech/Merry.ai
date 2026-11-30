@@ -331,13 +331,14 @@ async function createWindow(): Promise<void> {
     height: 940,
     minWidth: 760,
     minHeight: 620,
-    backgroundColor: '#11120f',
+    backgroundColor: '#082b46',
     title: 'MERRY.ai',
     show: false,
     webPreferences: {
       preload: join(moduleDirectory, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
+      backgroundThrottling: !smokeCapture,
       sandbox: true,
       webSecurity: true,
     },
@@ -2248,7 +2249,7 @@ async function ensureSmokeProject(): Promise<void> {
   if (!project) {
     const settings = await projectStore.getSettings();
     project = await projectStore.create({
-      name: 'Signal Garden',
+      name: process.env.NOOBI_SMOKE_OCEAN === '1' ? 'X游戏' : 'Signal Garden',
       idea: '操控信号采集器，在移动障碍中收集五个能量节点并完成一局可立即重玩的游戏。',
       parentDirectory: settings.defaultWorkspace,
       model: null,
@@ -2322,11 +2323,24 @@ async function captureSmoke(window: BrowserWindow, target: string): Promise<void
     window.setSize(760, 800, false);
   }
   await new Promise((resolvePromise) => setTimeout(resolvePromise, 2_500));
+  if (process.env.NOOBI_SMOKE_OCEAN === '1') {
+    for (let attempt = 0; attempt < 120; attempt += 1) {
+      const ready = await window.webContents.executeJavaScript(`Boolean(document.querySelector('.app-shell'))`, true);
+      if (ready) break;
+      await delay(250);
+    }
+  }
   const healthy = await window.webContents.executeJavaScript(
     `Boolean(document.querySelector('.app-shell')) && !document.querySelector('.loading-error')`,
     true,
   ) as boolean;
   if (!healthy) throw new Error('Renderer did not reach the Noobi workbench');
+  if (process.env.NOOBI_SMOKE_OCEAN === '1') {
+    const { captureMerryOceanSmoke } = await import('./merryOceanSmoke.js');
+    await captureMerryOceanSmoke(window, target);
+    app.quit();
+    return;
+  }
   const smokeTheme = process.env.NOOBI_SMOKE_THEME;
   if (smokeTheme === 'light' || smokeTheme === 'dark') {
     await window.webContents.executeJavaScript(

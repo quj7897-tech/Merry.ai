@@ -5,13 +5,13 @@ import {
   type CSSProperties,
 } from 'react';
 
-import { noobiTransitionSceneForRun } from './noobiTransitionScenes';
+import { MerryIslandTransition } from './MerryIslandTransition';
 
 export const PIXEL_TRANSITION_COLUMNS = 10;
 export const PIXEL_TRANSITION_ROWS = 7;
 export const PIXEL_TRANSITION_MAX_CELL_DELAY_MS = 300;
-export const PIXEL_COVER_DURATION_MS = 420;
-export const PIXEL_REVEAL_DURATION_MS = 420;
+export const PIXEL_COVER_DURATION_MS = 1_350;
+export const PIXEL_REVEAL_DURATION_MS = 350;
 
 export type PixelTransitionDirection = 'forward' | 'backward';
 export type PixelTransitionPhase = 'covering' | 'revealing';
@@ -58,7 +58,6 @@ export function PixelPageTransition({
 }: PixelPageTransitionProps) {
   const completeRef = useRef(onComplete);
   const didCompleteRef = useRef(false);
-  const sceneGif = noobiTransitionSceneForRun(runId);
   const duration = phase === 'covering'
     ? PIXEL_COVER_DURATION_MS
     : PIXEL_REVEAL_DURATION_MS;
@@ -114,7 +113,7 @@ export function PixelPageTransition({
       </div>
 
       <div className="pixel-transition-scene">
-        <img src={sceneGif} alt="" draggable={false} />
+        <MerryIslandTransition key={runId} />
       </div>
     </div>
   );

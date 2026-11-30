@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "path": "src/renderer/assets/merry-island-assembly.png",
+      "role": "transition-atlas",
+      "mimeType": "image/png",
+      "byteSize": 1196645,
+      "sha256": "2a8bcbe9a06930b5f557b3ff86d25653fd0787ccce3b06e612edaae63a646f26",
+      "source": "OpenAI built-in image_gen",
+      "createdAt": "2026-11-30T12:40:48.920007+00:00",
+      "variantId": "merry-island-assembly-60",
+      "presentation": "2.5d",
+      "targetFps": 60,
+      "sourceAnimationFps": 3.3333333333333335,
+      "frameCount": 4,
+      "durationMs": 1200,
+      "timingMode": "CSS timed atlas regions; four distinct stages held 300ms, then final-state ambient transforms",
+      "atlasColumns": 2,
+      "atlasRows": 2,
+      "frameOrder": [
+        "base",
+        "tree",
+        "waterfall",
+        "complete"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "frameWidth": 627,
+      "frameHeight": 627
+    },
+    {
+      "path": "src/renderer/assets/merry-ocean-background.png",
+      "role": "home-background",
+      "mimeType": "image/png",
+      "byteSize": 1883666,
+      "sha256": "6f3d928645d64d2b026e87a046c997d0db1b756e417f7da15e3ee32e5199ebd4",
+      "source": "OpenAI built-in image_gen",
+      "createdAt": "2026-11-30T12:40:48.922671+00:00"
+    }
+  ]
+}

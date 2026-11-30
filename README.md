@@ -1,3 +1,5 @@
+> **2026-11-30 UI update:** ocean-blue surfaces, X游戏 preview naming, and a four-stage voxel tree-island transition. See [design and verification](docs/design/Merry-海水蓝主题.md).
+
 > **MERRY.ai customization:** based on [Innate-Labs/Noobi.ai](https://github.com/Innate-Labs/Noobi.ai), with an island pixel-art interface, a pixel tree icon, and Merry macOS packaging. Original Git history and upstream technical documentation are retained.
 
 <p align="center">

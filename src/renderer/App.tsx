@@ -58,7 +58,7 @@ type LaunchTransitionState = LaunchTransitionPhase | 'hidden';
 
 const MIN_LAUNCH_TRANSITION_MS = 1_600;
 const LAUNCH_TRANSITION_EXIT_MS = 420;
-const ISLAND_APPEARANCE_KEY = 'merry-island-appearance-v1';
+const ISLAND_APPEARANCE_KEY = 'merry-ocean-appearance-v2';
 
 export function App() {
   const [bootstrap, setBootstrap] = useState<BootstrapPayload | null>(null);
@@ -189,7 +189,7 @@ export function App() {
     document.documentElement.style.colorScheme = settings.theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', settings.theme === 'dark' ? '#181d1b' : '#e7f3ed');
+      ?.setAttribute('content', settings.theme === 'dark' ? '#082b46' : '#e8f5fc');
   }, [settings]);
 
   useEffect(() => () => {

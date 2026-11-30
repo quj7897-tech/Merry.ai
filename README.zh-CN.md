@@ -1,3 +1,5 @@
+> **2026-11-30 界面更新：** 海水蓝主题、X游戏预览标题与四阶段像素树海岛转场已接入。参见[改版及验证说明](docs/design/Merry-海水蓝主题.md)。
+
 > **MERRY.ai 定制版：** 基于 [Innate-Labs/Noobi.ai](https://github.com/Innate-Labs/Noobi.ai) 修改，包含海岛像素风首页、设置页和制作工作台、像素树图标，以及 Merry macOS 桌面打包。保留上游 Git 历史与技术文档。
 
 <p align="center">
